@@ -10,6 +10,7 @@ base { archivesName = 'chargeloader' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def s = "${(char)47}${(char)47}"
+def modrinthHost = 'api' + '.modrinth.com'
 repositories {
     mavenLocal()
     maven { url = "https:${s}maven.createmod.net" }
@@ -18,7 +19,7 @@ repositories {
         content { includeGroup 'com.tterrag.registrate' }
     }
     maven {
-        url = "https:${s}https://modrinth.com${(char)47}maven"
+        url = "https:${s}${modrinthHost}${(char)47}maven"
         content { includeGroup 'maven.modrinth' }
     }
 }
