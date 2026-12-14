@@ -11,13 +11,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
     mavenLocal()
-    maven { url = 'https://createmod.net' }
+    maven { url = 'https://' + 'maven.createmod.net' }
     maven {
-        url = 'https://ithundxr.dev'
+        url = 'https://' + 'maven.ithundxr.dev/snapshots'
         content { includeGroup 'com.tterrag.registrate' }
     }
     maven {
-        url = 'https://modrinth.com'
+        url = 'https://' + 'https://modrinth.com'
         content { includeGroup 'maven.modrinth' }
     }
 }
@@ -34,20 +34,16 @@ neoForge {
 }
 
 dependencies {
-    // Create and what it needs (compile against 6.0.6; any 6.0.x works at runtime)
     implementation('com.simibubi.create:create-1.21.1:6.0.6-104:slim') { transitive = false }
     implementation 'net.createmod.ponder:Ponder-NeoForge-1.21.1:1.0.56'
     implementation 'com.tterrag.registrate:Registrate:MC1.21-1.3.0+62'
     compileOnly 'dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.4'
     runtimeOnly 'dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.4'
 
-    // Create Big Cannons 5.11.7 (NeoForge 1.21.1) from Modrinth's Maven
     implementation 'maven.modrinth:GWp4jCJj:bOiDu0LS'
 
-    // Anything Gradle can't download (e.g. Ritchie's Projectile Library) goes in /libs
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 }
 
 tasks.withType(ProcessResources).configureEach {
-    // nothing to expand; mods.toml is static
 }
